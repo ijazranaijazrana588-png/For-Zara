@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zara ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffd1dc, #ffe6f0);
+    overflow: hidden;
+    text-align: center;
+}
+
+/* LOCK */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #fff0f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 10px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+/* MAIN */
+#mainContent {
+    display: none;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+.glow {
+    font-size: 34px;
+    color: #ff4d6d;
+    text-shadow: 0 0 15px #ff4d6d;
+}
+
+.hidden {
+    display: none;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: 0;
+    animation: fall 3s linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+#final {
+    display: none;
+    font-size: 28px;
+    color: #ff4d6d;
+    margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+    <h2>Only for Zara ❤️</h2>
+    <p>Hint: your name 😉</p>
+    <input type="password" id="password">
+    <button onclick="unlock()">Unlock 💌</button>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+    <h1 id="typing" class="glow"></h1>
+
+    <button onclick="startExperience()">Start 💖</button>
+
+    <div id="message" class="hidden">
+        <p id="note"></p>
+
+        <div style="color:#ff4d6d;">
+            jaana • mera bacha • baby • shahzadiii ❤️
+        </div>
+
+        <br>
+        <button onclick="playVoice()">Play Voice 🎤</button>
+        <audio id="voice" src="your-voice.mp3"></audio>
+
+        <br><br>
+        <button onclick="openWhatsApp()">Reply me 💌</button>
+    </div>
+
+    <div id="final">❤️ You are truly special ❤️</div>
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5c2f7c6c36.mp3">
+</audio>
+
+<script>
+
+// PASSWORD
+function unlock(){
+    let pass=document.getElementById("password").value;
+    if(pass==="zara"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        typeEffect();
+    } else {
+        alert("Wrong password 😅");
+    }
+}
+
+// TYPING NAME
+let txt="Hey Zara ❤️";
+let i=0;
+function typeEffect(){
+    if(i<txt.length){
+        document.getElementById("typing").innerHTML+=txt.charAt(i);
+        i++;
+        setTimeout(typeEffect,80);
+    }
+}
+
+// START
+function startExperience(){
+    document.getElementById("message").classList.remove("hidden");
+    typeNote();
+    confettiBlast();
+
+    setTimeout(()=>{
+        document.getElementById("final").style.display="block";
+    },8000);
+}
+
+// NOTE
+let noteText = `Zara… ❤️  
+aap meri life mein bohat special hain.  
+main aapse be had muhabbat karta hoon 💖  
+
+meri jaana… mera bacha… baby… meri shahzadiii 👑  
+aap meri khushi hain 😊`;
+
+let j=0;
+function typeNote(){
+    let el=document.getElementById("note");
+    function typing(){
+        if(j<noteText.length){
+            el.innerHTML+=noteText.charAt(j);
+            j++;
+            setTimeout(typing,30);
+        }
+    }
+    typing();
+}
+
+// HEARTS
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+// CONFETTI
+function confettiBlast(){
+    for(let i=0;i<50;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+
+// VOICE
+function playVoice(){
+    document.getElementById("voice").play();
+}
+
+// WHATSAPP
+function openWhatsApp(){
+    let msg = "I saw your surprise ❤️";
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg));
+}
+
+</script>
+
+</body>
+</html>
